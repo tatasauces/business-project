@@ -70,3 +70,4 @@ input_data/ ──► contest-intake ──[Gate 0]──► ideate (round N) �
 3. **Assemble** (`skills/proposal-assembly/SKILL.md`)
    - Requires explicit natural-language approval from Gate 2 (checked in current conversation or `.agent/review-log.md`).
    - Assembles only the matching latest `round` from `handoff/ideate-output.md` and `handoff/business-output.md` into `proposal/draft.md`, following `.agent/contest-rubric.md` and `.agent/contest-format.md`.
+   - Keeps relevant figures and inline, source-locatable citations in the draft; uses comparison tables where they improve readability and ends with rubric coverage and source notes for expert follow-up.

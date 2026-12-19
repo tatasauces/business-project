@@ -17,11 +17,12 @@ This is a **THIN** skill. It performs structured assembly only — it does **NOT
    - `handoff/business-output.md` → business scores, verdicts, `key_risks`, evidence labels
    - `evidence/` → retrieved source files (read only; do not add new sources)
    - `input_data/` → read-only fallback only if checking exact wording from original competition attachments
-4. **Assembly rule**: For each rubric dimension, create a section in `proposal/draft.md`. Under each dimension, write ONLY content that maps to that dimension, and tag the source of every claim as:
-   - `[from: ideate]`
-   - `[from: business-ideas]`
-   - `[from: evidence/<filename>]`
-   If a rubric dimension has NO mapped content, write `"NO DIRECT EVIDENCE — needs supplement"` and do not fabricate.
-5. **Recommended ideas**: Only include ideas whose `business-ideas` verdict is `"recommended"`. Ideas with `"worth-revisiting"` go into a separate `"Appendix: Worth Revisiting"` section, with their `verified_count` displayed.
-6. **Output**: Write `proposal/draft.md`. Include a `"Rubric Coverage Checklist"` at the end: a table with columns `[rubric dimension | covered? Y/N | evidence count]`.
-7. Do NOT modify `handoff/` files. Do NOT create new evidence. Do NOT add a "conclusion" or "recommendation" beyond what the upstream files support.
+4. **Dimension-by-dimension assembly**: For each rubric dimension, create a clearly titled section in `proposal/draft.md`. Write only content that maps to that dimension. Preserve useful context from the upstream outputs so an expert can develop the draft without having to reconstruct the reasoning.
+5. **Traceable citations**: Cite every factual, evaluative, or quantitative claim inline, including claims in tables. Use the most specific available source locator:
+   - Evidence source: `[from: evidence/<filename>, p. <page>, "<section/table>"]`; include the source title and URL in a source-notes table when available.
+   - Upstream handoff: `[from: handoff/ideate-output.md, <idea ID>/<field or section>]` or `[from: handoff/business-output.md, <idea ID>/<field or section>]`.
+   - If a page, section, table, or other locator is unavailable, cite the source filename and available title/URL, and explicitly mark the locator as unavailable. Never invent a locator, URL, source detail, or stronger attribution than the input supports. Preserve the upstream provenance labels (`[VERIFIED]`, `[VERIFIED-NONAUTH]`, `[INFERRED]`, `[ASSUMED]`) where they affect how a claim should be interpreted; do not present inferred or assumed claims as verified.
+6. **Use and present data**: Carry forward relevant figures available in the approved handoffs and `evidence/`, rather than replacing them with vague descriptions. Retain the source's units, timeframe, population/sample, denominator, and comparison basis whenever provided; identify estimates and limitations, and show any arithmetic used. Do not calculate or imply a new metric unless the inputs and method are explicit. Use a comparison table when multiple figures, alternatives, or evidence sources are easier to assess side by side; cite each row or data point. Do not force a table when it would reduce clarity.
+7. **Coverage and source notes**: If a rubric dimension has no mapped content, write `"NO DIRECT EVIDENCE — needs supplement"` and do not fabricate. End with a `"Rubric Coverage Checklist"` table with columns `[rubric dimension | covered? Y/N | evidence count]`, followed by a concise `"Source Notes"` table mapping each cited evidence file to its source title, URL, available locator, and the claim(s) it supports. Clearly label these as drafting references, separate from proposal prose.
+8. **Recommended ideas**: Only include ideas whose `business-ideas` verdict is `"recommended"`. Ideas with `"worth-revisiting"` go into a separate `"Appendix: Worth Revisiting"` section, with their `verified_count` displayed and cited to the matching handoff field.
+9. Do NOT modify `handoff/` files. Do NOT create new evidence or retrieve new sources. Do NOT add a "conclusion" or "recommendation" beyond what the upstream files support.
